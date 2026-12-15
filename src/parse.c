@@ -6,7 +6,7 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 11:31:26 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/13 12:16:41 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/15 21:10:44 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,4 +32,19 @@ static int	str_to_long(const char *s, long *out)
 	}
 	*out = n;
 	return (0);
+}
+
+static int	parse_scheduler(const char *s, t_scheduler *out)
+{
+	if (strcmp(s, "fifo") == 0)
+	{
+		*out = POLICY_FIFO;
+		return (0);
+	}
+	else if (strcmp(s, "edf") == 0)
+	{
+		*out = POLICY_EDF;
+		return (0);
+	}
+	return (1);
 }
