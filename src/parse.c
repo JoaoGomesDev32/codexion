@@ -6,7 +6,7 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 11:31:26 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/15 21:10:44 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/15 21:38:45 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,4 +47,23 @@ static int	parse_scheduler(const char *s, t_scheduler *out)
 		return (0);
 	}
 	return (1);
+}
+
+static int	parse_numbers(char **argv, t_config *config)
+{
+	long	tmp;
+
+	if (str_to_long(argv[1], &tmp) || tmp < 1)
+		return (1);
+	config->number_of_coders = (int)tmp;
+	if (str_to_long(argv[2], &tmp) || tmp < 1)
+		return (1);
+	config->time_to_burnout = tmp;
+	if (str_to_long(argv[3], &tmp) || tmp < 1)
+		return (1);
+	config->time_to_compile = tmp;
+	if (str_to_long(argv[4], &tmp) || tmp < 1)
+		return (1);
+	config->time_to_debug = tmp;
+	return (0);
 }
