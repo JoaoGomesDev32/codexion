@@ -6,7 +6,7 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 11:31:26 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/15 22:08:13 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/16 14:03:34 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,5 +83,25 @@ static int	parse_rest(char **argv, t_config *config)
 	config->dongle_cooldown = tmp;
 	if (parse_scheduler(argv[8], &config->scheduler))
 		return (1);
+	return (0);
+}
+
+int	parse_args(int argc, char **argv, t_config *config)
+{
+	if (argc != 9)
+	{
+		fprintf(stderr, "Error: expected 8 arguments\n");
+		return (1);
+	}
+	if (parse_numbers(argv, config))
+	{
+		fprintf(stderr, "Error: invalid number\n");
+		return (1);
+	}
+	if (parse_rest(argv, config))
+	{
+		fprintf(stderr, "Error: value is wrong\n");
+		return (1);
+	}
 	return (0);
 }
