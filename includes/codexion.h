@@ -6,7 +6,7 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 11:28:41 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/13 11:08:01 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/16 14:29:08 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,8 @@ typedef struct s_config
 	t_scheduler	scheduler;
 }	t_config;
 
-int	parse_args(int argc, char **argv, t_config *config);
+int		parse_args(int argc, char **argv, t_config *config);
+void	print_usage(int argc);
+void	print_arg_error(int idx, const char *value);
 
 #endif
