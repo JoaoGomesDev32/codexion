@@ -6,7 +6,7 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 11:31:26 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/16 14:03:34 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/16 14:24:06 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,19 +88,19 @@ static int	parse_rest(char **argv, t_config *config)
 
 int	parse_args(int argc, char **argv, t_config *config)
 {
+	int	bad;
+
 	if (argc != 9)
 	{
-		fprintf(stderr, "Error: expected 8 arguments\n");
+		print_usage(argv);
 		return (1);
 	}
-	if (parse_numbers(argv, config))
+	bad = parse_numbers(argv, config);
+	if (!bad)
+		bad = parse_rest(argv, config);
+	if (bad)
 	{
-		fprintf(stderr, "Error: invalid number\n");
-		return (1);
-	}
-	if (parse_rest(argv, config))
-	{
-		fprintf(stderr, "Error: value is wrong\n");
+		print_arg_error(bad, argv[bad]);
 		return (1);
 	}
 	return (0);
