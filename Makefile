@@ -3,7 +3,7 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror -pthread
 INC = includes/codexion.h
 
-SRC = src/main.c src/parse.c
+SRC = src/main.c src/parse.c src/errors.c
 OBJ = $(SRC:src/%.c=obj/%.o)
 
 all: $(NAME)

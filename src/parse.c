@@ -6,7 +6,7 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 11:31:26 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/16 14:24:06 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/16 14:42:05 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,13 +57,13 @@ static int	parse_numbers(char **argv, t_config *config)
 		return (1);
 	config->number_of_coders = (int)tmp;
 	if (str_to_long(argv[2], &tmp) || tmp < 1)
-		return (1);
+		return (2);
 	config->time_to_burnout = tmp;
 	if (str_to_long(argv[3], &tmp) || tmp < 1)
-		return (1);
+		return (3);
 	config->time_to_compile = tmp;
 	if (str_to_long(argv[4], &tmp) || tmp < 1)
-		return (1);
+		return (4);
 	config->time_to_debug = tmp;
 	return (0);
 }
@@ -73,16 +73,16 @@ static int	parse_rest(char **argv, t_config *config)
 	long	tmp;
 
 	if (str_to_long(argv[5], &tmp) || tmp < 1)
-		return (1);
+		return (5);
 	config->time_to_refactor = tmp;
 	if (str_to_long(argv[6], &tmp) || tmp < 1)
-		return (1);
+		return (6);
 	config->number_of_compiles_required = (int)tmp;
 	if (str_to_long(argv[7], &tmp))
-		return (1);
+		return (7);
 	config->dongle_cooldown = tmp;
 	if (parse_scheduler(argv[8], &config->scheduler))
-		return (1);
+		return (8);
 	return (0);
 }
 
@@ -92,7 +92,7 @@ int	parse_args(int argc, char **argv, t_config *config)
 
 	if (argc != 9)
 	{
-		print_usage(argv);
+		print_usage(argc);
 		return (1);
 	}
 	bad = parse_numbers(argv, config);
