@@ -6,7 +6,7 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 11:28:41 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/16 14:29:08 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/17 12:17:15 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,23 @@ typedef struct s_config
 	t_scheduler	scheduler;
 }	t_config;
 
+typedef struct s_request
+{
+	int		coder_id;
+	long	key;
+	long	seq;
+}	t_request;
+
+typedef struct s_heap
+{
+	t_request	*data;
+	int			size;
+	int			capacity;
+}	t_heap;
+
 int		parse_args(int argc, char **argv, t_config *config);
 void	print_usage(int argc);
 void	print_arg_error(int idx, const char *value);
+int		heap_init(t_heap *heap, int capacity);
 
 #endif
