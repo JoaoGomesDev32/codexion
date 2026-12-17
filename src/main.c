@@ -6,13 +6,13 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 11:23:34 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/16 13:51:24 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/17 12:33:05 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-int	main(int argc, char **argv)
+/* int	main(int argc, char **argv)
 {
 	t_config	config;
 
@@ -26,4 +26,18 @@ int	main(int argc, char **argv)
 		config.number_of_compiles_required, config.dongle_cooldown,
 		config.scheduler);
 	return (0);
+} */
+
+int main(void)
+{
+    t_heap heap;
+
+    if (heap_init(&heap, 5) != 0)
+        return (1);
+
+    printf("Size: %d\n", heap.size);
+    printf("Capacity: %d\n", heap.capacity);
+
+    free(heap.data);
+    return (0);
 }
