@@ -6,7 +6,7 @@
 /*   By: joagomes <joagomes@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:25:56 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/18 16:05:34 by joagomes         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:41:04 by joagomes         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int	heap_init(t_heap *heap, int capacity)
 void	heap_destroy(t_heap *heap)
 {
 	if (!heap)
-		return;
+		return ;
 	free(heap->data);
 	heap->data = NULL;
 	heap->size = 0;
@@ -38,16 +38,22 @@ void	heap_destroy(t_heap *heap)
 
 static void	sift_up(t_heap *heap, int i)
 {
-	int	parent;
-	
+	int			parent;
+	t_request	temp;
+
 	while (i > 0)
 	{
 		parent = (i - 1) / 2;
-		if (heap->data[i].key < heap->data[parent].key)
+		if (heap->data[i].key < heap->data[parent].key
+			|| (heap->data[i].key == heap->data[parent].key
+				&& heap->data[i].seq < heap->data[parent].seq))
 		{
+			temp = heap->data[i];
+			heap->data[i] = heap->data[parent];
+			heap->data[parent] = temp;
 			i = parent;
 		}
 		else
-			break;
+			break ;
 	}
 }
