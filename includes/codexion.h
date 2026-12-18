@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   codexion.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
+/*   By: joagomes <joagomes@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 11:28:41 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/17 12:17:15 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/18 18:42:39 by joagomes         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,5 +54,6 @@ int		parse_args(int argc, char **argv, t_config *config);
 void	print_usage(int argc);
 void	print_arg_error(int idx, const char *value);
 int		heap_init(t_heap *heap, int capacity);
+void	heap_destroy(t_heap *heap);
 
 #endif
