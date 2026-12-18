@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   heap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
+/*   By: joagomes <joagomes@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:25:56 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/17 12:26:17 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/18 15:45:54 by joagomes         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,4 +24,14 @@ int	heap_init(t_heap *heap, int capacity)
 		return (1);
 	heap->capacity = capacity;
 	return (0);
+}
+
+void	heap_destroy(t_heap *heap)
+{
+	if (!heap)
+		return;
+	free(heap->data);
+	heap->data = NULL;
+	heap->size = 0;
+	heap->capacity = 0;
 }
