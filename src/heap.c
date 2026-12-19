@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   heap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: joagomes <joagomes@student.42.fr>          +#+  +:+       +#+        */
+/*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:25:56 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/18 18:41:04 by joagomes         ###   ########.fr       */
+/*   Updated: 2026/12/19 11:46:43 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,4 +56,14 @@ static void	sift_up(t_heap *heap, int i)
 		else
 			break ;
 	}
+}
+
+int	heap_push(t_heap *heap, t_request request)
+{
+	if (!heap || !heap->data || heap->size == heap->capacity)
+		return (1);
+	heap->data[heap->size] = request;
+	heap->size++;
+	sift_up(heap, heap->size - 1);
+	return (0);
 }
