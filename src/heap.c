@@ -6,7 +6,7 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:25:56 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/19 11:46:43 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/19 12:46:04 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,9 +44,8 @@ static void	sift_up(t_heap *heap, int i)
 	while (i > 0)
 	{
 		parent = (i - 1) / 2;
-		if (heap->data[i].key < heap->data[parent].key
-			|| (heap->data[i].key == heap->data[parent].key
-				&& heap->data[i].seq < heap->data[parent].seq))
+		if (request_has_higher_priority(
+			heap->data[i], heap->data[parent]))
 		{
 			temp = heap->data[i];
 			heap->data[i] = heap->data[parent];
@@ -66,4 +65,34 @@ int	heap_push(t_heap *heap, t_request request)
 	heap->size++;
 	sift_up(heap, heap->size - 1);
 	return (0);
+}
+
+static void	sift_down(t_heap *heap, int i)
+{
+	int			left;
+	int			right;
+	int			smallest;
+	t_request	temp;
+
+	while (1)
+	{
+		left = (2 * i) + 1;
+		right = (2 * i) + 2;
+		smallest = i;
+
+		if (left < heap->size
+			&& request_has_higher_priority(
+				heap->data[left], heap->data[smallest]))
+			smallest = left;
+		if (right < heap->size
+			&& request_has_higher_priority(
+				heap->data[right], heap->data[smallest]))
+			smallest = right;
+		if (smallest == i)
+			break ;
+		temp = heap->data[i];
+		heap->data[i] = heap->data[smallest];
+		heap->data[smallest] = temp;
+		i = smallest;
+	}
 }
