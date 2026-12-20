@@ -6,7 +6,7 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 11:28:41 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/20 12:34:22 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/20 13:24:08 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,7 @@ void	print_arg_error(int idx, const char *value);
 int		heap_init(t_heap *heap, int capacity);
 void	heap_destroy(t_heap *heap);
 int		heap_push(t_heap *heap, t_request request);
+int		heap_pop(t_heap *heap, t_request *request);
 int		request_has_higher_priority(t_request a, t_request b);
 void	swap_requests(t_request *a, t_request *b);
 void	sift_up(t_heap *heap, int i);

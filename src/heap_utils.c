@@ -6,7 +6,7 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 12:17:48 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/20 12:36:38 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/20 13:35:16 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	request_has_higher_priority(t_request a, t_request b)
 	return (0);
 }
 
-void	swap_request(t_request *a, t_request *b)
+void	swap_requests(t_request *a, t_request *b)
 {
 	t_request	temp;
 
@@ -40,7 +40,7 @@ void	sift_up(t_heap *heap, int i)
 		if (request_has_higher_priority(
 				heap->data[i], heap->data[parent]))
 		{
-			swap_request(&heap->data[i], &heap->data[parent]);
+			swap_requests(&heap->data[i], &heap->data[parent]);
 			i = parent;
 		}
 		else
@@ -69,7 +69,7 @@ void	sift_down(t_heap *heap, int i)
 			smallest = right;
 		if (smallest == i)
 			break ;
-		swap_request(&heap->data[i], &heap->data[smallest]);
+		swap_requests(&heap->data[i], &heap->data[smallest]);
 		i = smallest;
 	}
 }

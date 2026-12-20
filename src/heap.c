@@ -6,7 +6,7 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:25:56 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/20 12:30:14 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/20 13:27:08 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,5 +43,17 @@ int	heap_push(t_heap *heap, t_request request)
 	heap->data[heap->size] = request;
 	heap->size++;
 	sift_up(heap, heap->size - 1);
+	return (0);
+}
+
+int	heap_pop(t_heap *heap, t_request *request)
+{
+	if (!heap || !heap->data || !request || heap->size <= 0)
+		return (1);
+	*request = heap->data[0];
+	heap->data[0] = heap->data[heap->size - 1];
+	heap->size--;
+	if (heap->size > 0)
+		sift_down(heap, 0);
 	return (0);
 }
