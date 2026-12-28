@@ -6,7 +6,7 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 11:28:41 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/28 09:56:19 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/28 10:12:09 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 # include <stdlib.h>
 # include <string.h>
 # include <limits.h>
+# include <time.h>
 
 typedef enum e_scheduler
 {
@@ -49,13 +50,6 @@ typedef struct s_heap
 	int			size;
 	int			capacity;
 }	t_heap;
-
-struct timespec
-{
-	time_t	tv_sec;
-	long	tv_nsec;
-};
-
 
 int		parse_args(int argc, char **argv, t_config *config);
 void	print_usage(int argc);
