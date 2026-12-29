@@ -6,7 +6,7 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 11:28:41 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/29 09:20:33 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/29 09:27:00 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,20 @@ typedef struct s_dongle
 	long			available_at;
 	pthread_mutex_t	mutex;
 }	t_dongle;
+
+typedef struct s_data
+{
+	t_config		config;
+	t_coder			*coders;
+	t_dongle		*dongles;
+	t_heap			heap;
+	pthread_mutex_t	mutex;
+	pthread_mutex_t	print_mutex;
+	pthread_t		monitor_thread;
+	long			start_time;
+	long			request_seq;
+	int				stop;
+}	t_data;
 
 int		parse_args(int argc, char **argv, t_config *config);
 void	print_usage(int argc);
