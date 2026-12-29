@@ -6,7 +6,7 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 11:28:41 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/29 09:27:00 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/29 09:30:34 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,6 @@ typedef struct s_dongle
 	int				id;
 	int				is_available;
 	long			available_at;
-	pthread_mutex_t	mutex;
 }	t_dongle;
 
 typedef struct s_data
