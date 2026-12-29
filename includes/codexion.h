@@ -6,7 +6,7 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 11:28:41 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/29 09:30:34 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/29 19:57:43 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,5 +97,9 @@ void	swap_requests(t_request *a, t_request *b);
 void	sift_up(t_heap *heap, int i);
 void	sift_down(t_heap *heap, int i);
 long	get_time_ms(void);
+int		init_data(t_data *data, t_config *config);
+int		init_coders(t_data *data);
+int		init_dongles(t_data *data);
+void	destroy_data(t_data *data);
 
 #endif
