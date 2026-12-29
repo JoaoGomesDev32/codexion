@@ -6,7 +6,7 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 11:28:41 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/29 09:09:50 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/29 09:20:33 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 # include <string.h>
 # include <limits.h>
 # include <time.h>
+# include <pthread.h>
 
 typedef enum e_scheduler
 {
@@ -58,8 +59,18 @@ typedef struct s_coder
 	int				compile_count;
 	int				is_alive;
 	int				has_finished;
-	pthread_mutex_t	mutex;
+	int				has_grant;
+	pthread_t		thread;
+	pthread_cond_t	cond;
 }	t_coder;
+
+typedef struct s_dongle
+{
+	int				id;
+	int				is_available;
+	long			available_at;
+	pthread_mutex_t	mutex;
+}	t_dongle;
 
 int		parse_args(int argc, char **argv, t_config *config);
 void	print_usage(int argc);
