@@ -6,7 +6,7 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 11:28:41 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/29 08:53:16 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/29 08:57:29 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ typedef struct s_coder
 	long	last_compile_start;
 	int		compile_count;
 	int		is_alive;
+	int		has_finished;
 }	t_coder;
 
 int		parse_args(int argc, char **argv, t_config *config);
