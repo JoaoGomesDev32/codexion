@@ -6,7 +6,7 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 09:17:28 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/30 09:21:05 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/30 09:24:08 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,4 +26,12 @@ static void	cleanup_coders(t_data *data)
 	}
 	free(data->coders);
 	data->coders = NULL;
+}
+
+static void	cleanup_dongles(t_data *data)
+{
+	if (!data->dongles)
+		return ;
+	free(data->dongles);
+	data->dongles = NULL;
 }
