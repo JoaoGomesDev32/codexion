@@ -6,7 +6,7 @@
 /*   By: joaog <joaog@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 20:01:50 by joaog             #+#    #+#             */
-/*   Updated: 2026/12/29 20:47:33 by joaog            ###   ########.fr       */
+/*   Updated: 2026/12/30 09:11:15 by joaog            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,25 @@ int	init_coders(t_data *data)
 			cleanup_coders(data, i);
 			return (1);
 		}
+		i++;
+	}
+	return (0);
+}
+
+int	init_dongles(t_data *data)
+{
+	int	i;
+
+	data->dongles = malloc(sizeof(t_dongle)
+			* data->config.number_of_coders);
+	if (!data->dongles)
+		return (1);
+	i = 0;
+	while (i < data->config.number_of_coders)
+	{
+		data->dongles[i].id = i;
+		data->dongles[i].is_available = 1;
+		data->dongles[i].available_at = 0;
 		i++;
 	}
 	return (0);
